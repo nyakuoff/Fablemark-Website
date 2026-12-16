@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Fablemark — Independent Game Studio</title>
+  <meta name="description" content="Discover Timewound, meet the independent game studio behind it and get in touch with Fablemark.">
+  <link rel="icon" href="assets/studio-logos/fablemark-mini-colored.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="home">
+  <header>
+    <a class="brand" href="#home" aria-label="Fablemark home">
+      <img src="assets/studio-logos/fablemark-colored.png" alt="Fablemark" width="2172" height="724">
+    </a>
+    <nav aria-label="Main">
+      <a href="#games">Games</a>
+      <a href="#studio">Studio</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Featured game">
+      <picture>
+        <source media="(min-aspect-ratio: 17/10)" srcset="assets/timewound-ultrawide.webp">
+        <img class="key-art" src="assets/timewound.webp" width="1920" height="1080" alt="A white fox in a red scarf looks down at a glowing crack in its arm." fetchpriority="high">
+      </picture>
+      <div class="hero-content">
+        <h1><img src="assets/timewound-logos/TIMEWOUND-logo-white.png" width="1600" height="620" alt="Timewound"></h1>
+        <a class="button teaser" href="https://www.youtube.com/@FablemarkStudios" target="_blank" rel="noopener" aria-label="Watch teaser on Fablemark Studios’ YouTube channel (opens in a new tab)">
+          <svg aria-hidden="true" viewBox="0 0 26 28"><path d="M2 1.5 24 14 2 26.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          Watch teaser
+        </a>
+      </div>
+    </section>
+
+    <div class="studio-bar">
+      <img class="monogram" src="assets/studio-logos/fablemark-mini-colored.png" alt="" width="1339" height="1175">
+      <span>Independent game studio</span>
+      <a class="scroll-down" href="#games" aria-label="Scroll to games">
+        <svg aria-hidden="true" viewBox="0 0 32 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2 2 14 11L30 2"/></svg>
+      </a>
+      <a class="channel" href="https://www.youtube.com/@FablemarkStudios" target="_blank" rel="noopener" aria-label="Fablemark Studios on YouTube (opens in a new tab)">
+        <img src="assets/youtube.svg" alt="" width="40" height="28">
+      </a>
+    </div>
+
+    <section id="games" class="games">
+      <h2 class="eyebrow">Our games</h2>
+      <button type="button" class="game-cover" aria-haspopup="dialog" aria-label="View full Timewound cover">
+        <img src="assets/timewound-cover.webp" alt="A white fox in a red scarf stands among gears and flames." width="1254" height="1254" loading="lazy">
+      </button>
+      <div class="game-copy">
+        <h3><img src="assets/timewound-logos/TIMEWOUND-wordmark-color.png" alt="Timewound" width="1600" height="270"></h3>
+        <p>What happens when time itself is wounded?</p>
+        <a class="button" href="https://www.youtube.com/@FablemarkStudios" target="_blank" rel="noopener" aria-label="Watch teaser on Fablemark Studios’ YouTube channel (opens in a new tab)">
+          <svg aria-hidden="true" viewBox="0 0 26 28"><path d="M2 1.5 24 14 2 26.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          Watch teaser
+        </a>
+      </div>
+      <dialog aria-label="Timewound cover">
+        <img src="assets/timewound-cover.webp" alt="A white fox in a red scarf holds a golden clock hand against a backdrop of gears and flames." width="1254" height="1254" loading="lazy">
+        <form method="dialog">
+          <button aria-label="Close cover" autofocus>
+            <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path d="M4 4l16 16M4 20 20 4"/></svg>
+          </button>
+        </form>
+      </dialog>
+    </section>
+
+    <section id="studio" class="studio">
+      <h2 class="eyebrow">The studio</h2>
+      <img class="studio-title" src="assets/studio-logos/fablemark-colored.png" alt="Fablemark" width="2172" height="724">
+      <p>We’re an independent game studio with a love of illustrated worlds and quiet mysteries. Our current project is <em>Timewound</em>.</p>
+    </section>
+
+    <section id="contact" class="contact">
+      <div>
+        <h2>Get in touch</h2>
+        <p>Have a question about <em>Timewound</em>? Leave us a comment on one of our YouTube videos.</p>
+      </div>
+      <a class="button" href="https://www.youtube.com/@FablemarkStudios" target="_blank" rel="noopener" aria-label="Visit @FablemarkStudios on YouTube (opens in a new tab)">
+        <img src="assets/youtube.svg" alt="" width="40" height="28">
+        @FablemarkStudios
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#home" aria-label="Fablemark home"><img class="monogram" src="assets/studio-logos/fablemark-mini-colored.png" alt="" width="1339" height="1175"></a>
+    <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+
+  <script>
+    const artwork = document.querySelector('dialog');
+    document.querySelector('.game-cover').addEventListener('click', () => artwork.showModal());
+    artwork.addEventListener('click', event => {
+      if (event.target === artwork) artwork.close();
+    });
+
+    const links = [...document.querySelectorAll('nav a')];
+    const sections = links.map(link => document.querySelector(link.hash));
+    let currentLink;
+    function highlightSection() {
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const active = atEnd ? sections.length - 1 :
+        sections.findLastIndex(section => section.getBoundingClientRect().top <= window.innerHeight * .4);
+      if (links[active] === currentLink) return;
+      currentLink?.removeAttribute('aria-current');
+      currentLink = links[active];
+      currentLink?.setAttribute('aria-current', 'location');
+    }
+    addEventListener('scroll', highlightSection);
+    addEventListener('resize', highlightSection);
+    highlightSection();
+  </script>
+</body>
+</html>
